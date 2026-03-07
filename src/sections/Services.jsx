@@ -92,7 +92,7 @@ const services = [
       'Vidéos de présentation',
       'Motion design & animations',
       'Sous-titrage & habillage',
-      'CapCut & DaVinci Resolve',
+      'CapCut',
     ],
   },
 ]

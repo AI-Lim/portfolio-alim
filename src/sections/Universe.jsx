@@ -87,10 +87,10 @@ function Petal({ index, total, active, onEnter, onLeave }) {
 
       {/* Icône (via foreignObject) */}
       <foreignObject
-        x={iconP.x - 22}
-        y={iconP.y - 22}
-        width={44}
-        height={44}
+        x={iconP.x - 30}
+        y={iconP.y - 30}
+        width={60}
+        height={60}
         style={{
           opacity: isOther ? 0.4 : 1,
           transition: 'opacity 0.4s ease',
@@ -102,7 +102,7 @@ function Petal({ index, total, active, onEnter, onLeave }) {
         >
           <Icon
             name={node.icon}
-            size={isActive ? 36 : 28}
+            size={isActive ? 52 : 40}
             color={isActive ? colors.green : colors.cream}
             strokeWidth={1.6}
           />
@@ -115,7 +115,7 @@ function Petal({ index, total, active, onEnter, onLeave }) {
         textAnchor="middle"
         dominantBaseline="middle"
         fill={isActive ? colors.green : colors.cream}
-        fontSize={isActive ? 16 : 13}
+        fontSize={isActive ? 22 : 17}
         fontFamily="'DM Sans', sans-serif"
         fontWeight={700}
         letterSpacing={1.5}
@@ -244,7 +244,7 @@ export default function Universe() {
               x={CX} y={CY - 10}
               textAnchor="middle"
               fill={activeNode ? colors.green : colors.cream}
-              fontSize={activeNode ? 18 : 14}
+              fontSize={activeNode ? 26 : 20}
               fontFamily="'DM Sans', sans-serif"
               fontWeight={700}
               letterSpacing={1}
@@ -256,7 +256,7 @@ export default function Universe() {
               x={CX} y={CY + 18}
               textAnchor="middle"
               fill={activeNode ? colors.green : 'rgba(245,242,235,0.4)'}
-              fontSize={13}
+              fontSize={18}
               fontFamily="'Caveat', cursive"
               style={{ transition: 'all 0.3s ease', userSelect: 'none' }}
             >
