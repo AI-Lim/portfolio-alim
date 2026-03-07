@@ -4,13 +4,13 @@ import { colors, universeNodes } from '../tokens'
 import Icon from '../components/Icon'
 
 /* ─── Config géométrie ───────────────────────────────────────────── */
-const CX = 420
-const CY = 420
-const TOTAL = 840
-const INNER_R  = 96   // rayon cercle central
-const PETAL_R1 = 126  // début pétale
-const PETAL_R2 = 276  // fin pétale repos
-const PETAL_R2_ACTIVE = 318 // fin pétale hover
+const CX = 500
+const CY = 500
+const TOTAL = 1000
+const INNER_R  = 115   // rayon cercle central
+const PETAL_R1 = 150  // début pétale
+const PETAL_R2 = 330  // fin pétale repos
+const PETAL_R2_ACTIVE = 380 // fin pétale hover
 
 /* Angle de chaque nœud (commence en haut, sens horaire) */
 const angleOf = i => (i * 60 - 90) * (Math.PI / 180)
@@ -186,8 +186,8 @@ export default function Universe() {
 
         {/* SVG Roue */}
         <div style={{
-          width: 'clamp(320px,65vw,720px)',
-          height: 'clamp(320px,65vw,720px)',
+          width: 'clamp(360px,90vw,860px)',
+          height: 'clamp(360px,90vw,860px)',
           flexShrink: 0,
           position: 'relative',
         }}>
