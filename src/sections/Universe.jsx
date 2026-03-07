@@ -4,13 +4,13 @@ import { colors, universeNodes } from '../tokens'
 import Icon from '../components/Icon'
 
 /* ─── Config géométrie ───────────────────────────────────────────── */
-const CX = 500
-const CY = 500
-const TOTAL = 1000
-const INNER_R  = 115   // rayon cercle central
-const PETAL_R1 = 150  // début pétale
-const PETAL_R2 = 330  // fin pétale repos
-const PETAL_R2_ACTIVE = 380 // fin pétale hover
+const CX = 650
+const CY = 650
+const TOTAL = 1300
+const INNER_R  = 150   // rayon cercle central
+const PETAL_R1 = 195  // début pétale
+const PETAL_R2 = 430  // fin pétale repos
+const PETAL_R2_ACTIVE = 495 // fin pétale hover
 
 /* Angle de chaque nœud (commence en haut, sens horaire) */
 const angleOf = i => (i * 60 - 90) * (Math.PI / 180)
@@ -87,10 +87,10 @@ function Petal({ index, total, active, onEnter, onLeave }) {
 
       {/* Icône (via foreignObject) */}
       <foreignObject
-        x={iconP.x - 14}
-        y={iconP.y - 14}
-        width={28}
-        height={28}
+        x={iconP.x - 22}
+        y={iconP.y - 22}
+        width={44}
+        height={44}
         style={{
           opacity: isOther ? 0.4 : 1,
           transition: 'opacity 0.4s ease',
@@ -102,7 +102,7 @@ function Petal({ index, total, active, onEnter, onLeave }) {
         >
           <Icon
             name={node.icon}
-            size={isActive ? 22 : 18}
+            size={isActive ? 36 : 28}
             color={isActive ? colors.green : colors.cream}
             strokeWidth={1.6}
           />
@@ -115,7 +115,7 @@ function Petal({ index, total, active, onEnter, onLeave }) {
         textAnchor="middle"
         dominantBaseline="middle"
         fill={isActive ? colors.green : colors.cream}
-        fontSize={isActive ? 10 : 8}
+        fontSize={isActive ? 16 : 13}
         fontFamily="'DM Sans', sans-serif"
         fontWeight={700}
         letterSpacing={1.5}
@@ -186,8 +186,8 @@ export default function Universe() {
 
         {/* SVG Roue */}
         <div style={{
-          width: 'clamp(360px,90vw,860px)',
-          height: 'clamp(360px,90vw,860px)',
+          width: 'min(100vw, 100vh, 980px)',
+          height: 'min(100vw, 100vh, 980px)',
           flexShrink: 0,
           position: 'relative',
         }}>
@@ -244,7 +244,7 @@ export default function Universe() {
               x={CX} y={CY - 10}
               textAnchor="middle"
               fill={activeNode ? colors.green : colors.cream}
-              fontSize={activeNode ? 11 : 9}
+              fontSize={activeNode ? 18 : 14}
               fontFamily="'DM Sans', sans-serif"
               fontWeight={700}
               letterSpacing={1}
@@ -253,10 +253,10 @@ export default function Universe() {
               {activeNode ? activeNode.label : 'ALIM'}
             </text>
             <text
-              x={CX} y={CY + 10}
+              x={CX} y={CY + 18}
               textAnchor="middle"
               fill={activeNode ? colors.green : 'rgba(245,242,235,0.4)'}
-              fontSize={8}
+              fontSize={13}
               fontFamily="'Caveat', cursive"
               style={{ transition: 'all 0.3s ease', userSelect: 'none' }}
             >
