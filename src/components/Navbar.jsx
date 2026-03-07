@@ -144,12 +144,25 @@ function MoreMenu() {
 
 /* ─── NAVBAR ─────────────────────────────────────────────────────── */
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false)
-  const [menuOpen, setMenuOpen]   = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen]  = useState(false)
+  const [hidden, setHidden]      = useState(false)
+
+  const lastY = useRef(0)
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', fn)
+    const fn = () => {
+      const y = window.scrollY
+      setScrolled(y > 60)
+      if (y > lastY.current + 10 && y > 120) {
+        setHidden(true)
+        setMenuOpen(false)
+      } else if (y < lastY.current - 8) {
+        setHidden(false)
+      }
+      lastY.current = y
+    }
+    window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
@@ -162,7 +175,8 @@ export default function Navbar() {
         background: scrolled ? 'rgba(245,242,235,.94)' : 'transparent',
         backdropFilter: scrolled ? 'blur(16px)' : 'none',
         boxShadow: scrolled ? '0 2px 32px rgba(37,79,36,.08)' : 'none',
-        transition: 'all .4s',
+        transform: hidden ? 'translateY(-110%)' : 'translateY(0)',
+        transition: 'all .4s cubic-bezier(.22,1,.36,1)',
         boxSizing: 'border-box',
       }}>
 
